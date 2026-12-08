@@ -178,12 +178,13 @@ function drawPlayerCard(ctx, card, t, x, y, w, h) {
  * @param {object} p.card     buildCard() output
  * @param {number} p.older    players older than the subject
  * @param {number} p.younger  players younger than the subject
+ * @param {number} p.rivals   everyone the subject is compared with
  * @param {object} p.t        translations for the current language
  * @param {object} p.subject  t.me or t.them(famous)
  * @param {string[]} [p.names] the famous player's name forms, uppercased with English rules
  * @returns {Promise<Blob>}
  */
-export async function renderStoryCard({ card, older, younger, t, subject, names = [] }) {
+export async function renderStoryCard({ card, older, younger, rivals, t, subject, names = [] }) {
   await loadFonts();
   const canvas = document.createElement("canvas");
   canvas.width = W;
@@ -204,12 +205,16 @@ export async function renderStoryCard({ card, older, younger, t, subject, names 
   ctx.textBaseline = "alphabetic";
   ctx.font = `700 34px ${LABEL}`;
   setSpacing(ctx, 5);
-  ctx.textAlign = "left";
-  ctx.fillStyle = C.muted;
-  ctx.fillText(upper(t.storyTop), PAD, 140);
   ctx.textAlign = "right";
   ctx.fillStyle = C.accent;
   ctx.fillText("2026–27", W - PAD, 140);
+  // Long famous names shrink the header rather than run into the season
+  const header = upper(subject.scoreHeader(fmt(rivals)));
+  const room = W - 2 * PAD - ctx.measureText("2026–27").width - 40;
+  for (let size = 34; size > 22 && ctx.measureText(header).width > room; size -= 2) ctx.font = `700 ${size - 2}px ${LABEL}`;
+  ctx.textAlign = "left";
+  ctx.fillStyle = C.muted;
+  ctx.fillText(header, PAD, 140);
   setSpacing(ctx, 0);
 
   // The player card

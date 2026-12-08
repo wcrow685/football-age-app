@@ -58,7 +58,6 @@ export const translations = {
     shareResult: "Share the score",
     storyCard: "Story card",
     storyBusy: "Drawing…",
-    storyTop: "Full time",
     storyCta: "What's your score?",
     copyLink: "Copy link",
     copied: "Copied!",
@@ -114,7 +113,7 @@ export const translations = {
 
     them: ({ name }) => ({
       context: (date, age) => `${name} · born ${date} · age ${age}`,
-      scoreHeader: (total) => `${name} vs all ${total} pros`,
+      scoreHeader: (total) => `${name} vs all ${total} other pros`,
       olderLabel: `Older than ${name}`,
       youngerLabel: `Younger than ${name}`,
       olderShare: (p) => `${p} of players are older`,
@@ -195,7 +194,6 @@ export const translations = {
     shareResult: "Skoru paylaş",
     storyCard: "Hikâye kartı",
     storyBusy: "Hazırlanıyor…",
-    storyTop: "Maç sonu",
     storyCta: "Senin skorun ne?",
     copyLink: "Linki kopyala",
     copied: "Kopyalandı!",
@@ -254,7 +252,7 @@ export const translations = {
     // pronoun "o".
     them: ({ name, trFrom }) => ({
       context: (date, age) => `${name} · ${date} · ${age} yaş`,
-      scoreHeader: (total) => `${name} vs tüm ${total} futbolcu`,
+      scoreHeader: (total) => `${name} vs diğer tüm ${total} futbolcu`,
       olderLabel: "Ondan yaşlı",
       youngerLabel: "Ondan genç",
       olderShare: (p) => `Ondan yaşlı olanlar: ${p}`,

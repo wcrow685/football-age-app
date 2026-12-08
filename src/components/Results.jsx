@@ -51,11 +51,11 @@ function PlayerName({ p }) {
     : <span>{p.name}</span>;
 }
 
-function Scoreboard({ older, younger, total, subject, names, t, fmt, pct }) {
+function Scoreboard({ older, younger, total, rivals, subject, names, t, fmt, pct }) {
   return (
-    <section className="scoreboard" aria-label={subject.scoreHeader(fmt(total))}>
+    <section className="scoreboard" aria-label={subject.scoreHeader(fmt(rivals))}>
       <div className="scoreboard-top">
-        <span><Named text={subject.scoreHeader(fmt(total))} names={names} /></span>
+        <span><Named text={subject.scoreHeader(fmt(rivals))} names={names} /></span>
         <span className="accent">{t.scoreMeta}</span>
       </div>
       <div className="score">
@@ -105,7 +105,7 @@ function saveCardName(name) {
   try { name ? localStorage.setItem("cardName", name) : localStorage.removeItem("cardName"); } catch { /* private mode */ }
 }
 
-function SharePanel({ card, older, younger, total, famous, birthDate, subject, shareUrl, t }) {
+function SharePanel({ card, older, younger, total, rivals, famous, birthDate, subject, shareUrl, t }) {
   const [copied, setCopied] = useState(false);
   const [drawing, setDrawing] = useState(false);
 
@@ -115,7 +115,7 @@ function SharePanel({ card, older, younger, total, famous, birthDate, subject, s
     shared("story_card");
     setDrawing(true);
     try {
-      const blob = await renderStoryCard({ card, older, younger, t, subject, names: famous ? [famous.trFrom, famous.name] : [] });
+      const blob = await renderStoryCard({ card, older, younger, rivals, t, subject, names: famous ? [famous.trFrom, famous.name] : [] });
       const name = famous ? famous.name.normalize("NFD").replace(/[^A-Za-z0-9]+/g, "-").toLowerCase() : birthDate;
       await shareOrDownload(blob, `older-than-me-${name}.png`, t.brand);
     } finally {
@@ -245,6 +245,8 @@ export default function Results({ result, onReset, t, shareUrl, team, teamFirst,
   const names = famous ? [famous.trFrom, famous.name] : [];
   const fmt = n => n.toLocaleString(t.locale);
   const pct = (n, digits) => formatPct(n, total, t.decimalSep, digits);
+  // Everyone they're compared with: a famous player isn't compared with themself.
+  const rivals = famous ? players.filter(p => !isSamePlayer(p, famous)).length : total;
 
   const [cardName, setCardName] = useState(savedCardName);
   const card = buildCard(result, t, cardName);
@@ -275,7 +277,7 @@ export default function Results({ result, onReset, t, shareUrl, team, teamFirst,
 
       {squadOnTop && teamPanel}
 
-      <Scoreboard older={older} younger={younger} total={total} subject={subject} names={names} t={t} fmt={fmt} pct={pct} />
+      <Scoreboard older={older} younger={younger} total={total} rivals={rivals} subject={subject} names={names} t={t} fmt={fmt} pct={pct} />
 
       <section className="card-row" aria-label={t.card.title}>
         <PlayerCard card={card} t={t} />
@@ -296,7 +298,7 @@ export default function Results({ result, onReset, t, shareUrl, team, teamFirst,
           <p className="card-help">{t.card.help}</p>
           {twin && <TwinCard twin={twin} subject={subject} t={t} />}
           <SharePanel
-            card={card} older={older} younger={younger} total={total} famous={famous}
+            card={card} older={older} younger={younger} total={total} rivals={rivals} famous={famous}
             birthDate={birthDate} subject={subject} shareUrl={shareUrl} t={t}
           />
         </div>
