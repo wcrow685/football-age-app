@@ -160,6 +160,9 @@ export default function App() {
   const [clubs, setClubs]   = useState([]);
   // A link's &c= wins over the team remembered in this browser.
   const [team, setTeam]     = useState(() => urlTeam() || savedTeam());
+  // Opened from a link that names a club (a club or player page's date box, or a
+  // shared result): that squad is what they asked about, so it goes first.
+  const [teamFirst, setTeamFirst] = useState(false);
   // /tr is the Turkish page; a shared link from a Turkish visitor carries &l=tr
   // (a saved choice wins there, but not over the /tr address itself).
   const [lang, setLang]     = useState(() =>
@@ -263,6 +266,7 @@ export default function App() {
       });
       const { players, total } = await Promise.race([loadPlayers(), timedOut]);
       setResult(computeResult(players, total, birthDate, famous));
+      setTeamFirst(!push && !!urlTeam());
       // from_link: opened from a shared URL or back/forward rather than a click here
       track("compare", { method: famous ? "famous" : "date", famous: famous?.name, has_team: !!team, from_link: !push, language: lang });
       if (push) window.history.pushState(null, "", basePath() + resultQuery(birthDate, famous, team));
@@ -423,6 +427,7 @@ export default function App() {
             onReset={handleReset}
             t={t}
             team={team}
+            teamFirst={teamFirst}
             clubs={clubs}
             onTeamChange={changeTeam}
             // Shared links stay on "/" (the preview middleware matches it) and carry the language

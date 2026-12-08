@@ -240,7 +240,7 @@ ${crumbs([["Home", "/"], [l.name]])}
   <div><dt>Clubs</dt><dd>${clubRows.length}</dd></div>
   <div><dt>Average age</dt><dd>${mean}</dd></div>
 </dl>
-${askForm(`How many ${cName(l.name, l.name)} players are older than you?`)}
+${askForm(`How many of the ${fmt(TOTAL)} pros are older than you?`)}
 <div class="grid-2">
   <section class="panel"><h2>Oldest players</h2>${list(ps.slice(0, 10))}</section>
   <section class="panel"><h2>Youngest players</h2>${list(ps.slice(-10).reverse())}</section>

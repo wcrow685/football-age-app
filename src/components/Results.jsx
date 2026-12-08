@@ -239,7 +239,7 @@ function TeamPanel({ team, clubs, onTeamChange, players, birthDate, famous, user
 // Language-independent sentinel so the "All" tab survives a language switch
 const ALL = "__all__";
 
-export default function Results({ result, onReset, t, shareUrl, team, clubs, onTeamChange }) {
+export default function Results({ result, onReset, t, shareUrl, team, teamFirst, clubs, onTeamChange }) {
   const { older, olderPlayers, sameBirthday, total, byLeague, topNationalities, ageDistribution, userAge, younger, twin, birthDate, famous, players } = result;
   const subject = famous ? t.them(famous) : t.me;
   const names = famous ? [famous.trFrom, famous.name] : [];
@@ -257,12 +257,23 @@ export default function Results({ result, onReset, t, shareUrl, team, clubs, onT
   const maxNat = topNationalities[0]?.count || 1;
   const maxAge = Math.max(...ageDistribution.map(a => a.count));
 
+  const teamPanel = (
+    <TeamPanel
+      team={team} clubs={clubs} onTeamChange={onTeamChange} players={players}
+      birthDate={birthDate} famous={famous} userAge={userAge} subject={subject} names={names} t={t}
+    />
+  );
+  // Only when the linked club exists; it stays put if they then switch teams.
+  const squadOnTop = teamFirst && players.some(p => p.clubSlug === team);
+
   return (
     <main className="wrap results">
       <div className="context-bar">
         <span><Named text={subject.context(longDate(birthDate, t.months), userAge)} names={names} /></span>
         <button type="button" className="btn btn-pill" onClick={onReset}>{t.changeDate}</button>
       </div>
+
+      {squadOnTop && teamPanel}
 
       <Scoreboard older={older} younger={younger} total={total} subject={subject} names={names} t={t} fmt={fmt} pct={pct} />
 
@@ -291,10 +302,7 @@ export default function Results({ result, onReset, t, shareUrl, team, clubs, onT
         </div>
       </section>
 
-      <TeamPanel
-        team={team} clubs={clubs} onTeamChange={onTeamChange} players={players}
-        birthDate={birthDate} famous={famous} userAge={userAge} subject={subject} names={names} t={t}
-      />
+      {!squadOnTop && teamPanel}
 
       <div className="grid-2 grid-top">
         <section className="panel">
