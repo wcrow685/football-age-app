@@ -88,7 +88,7 @@ export const translations = {
 
     me: {
       context: (date, age) => `Born ${date} · Age ${age}`,
-      scoreHeader: (total) => `Full time · You vs ${total} pros`,
+      scoreHeader: (total) => `You vs all ${total} pros`,
       olderLabel: "Older than you",
       youngerLabel: "Younger than you",
       olderShare: (p) => `${p} of players are older`,
@@ -114,7 +114,7 @@ export const translations = {
 
     them: ({ name }) => ({
       context: (date, age) => `${name} · born ${date} · age ${age}`,
-      scoreHeader: (total) => `Full time · ${name} vs ${total} pros`,
+      scoreHeader: (total) => `${name} vs all ${total} pros`,
       olderLabel: `Older than ${name}`,
       youngerLabel: `Younger than ${name}`,
       olderShare: (p) => `${p} of players are older`,
@@ -225,7 +225,7 @@ export const translations = {
 
     me: {
       context: (date, age) => `${date} · ${age} yaş`,
-      scoreHeader: (total) => `Maç sonu · Sen vs ${total} futbolcu`,
+      scoreHeader: (total) => `Sen vs tüm ${total} futbolcu`,
       olderLabel: "Senden yaşlı",
       youngerLabel: "Senden genç",
       olderShare: (p) => `Senden yaşlı olanlar: ${p}`,
@@ -254,7 +254,7 @@ export const translations = {
     // pronoun "o".
     them: ({ name, trFrom }) => ({
       context: (date, age) => `${name} · ${date} · ${age} yaş`,
-      scoreHeader: (total) => `Maç sonu · ${name} vs ${total} futbolcu`,
+      scoreHeader: (total) => `${name} vs tüm ${total} futbolcu`,
       olderLabel: "Ondan yaşlı",
       youngerLabel: "Ondan genç",
       olderShare: (p) => `Ondan yaşlı olanlar: ${p}`,
