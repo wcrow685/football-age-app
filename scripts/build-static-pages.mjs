@@ -128,11 +128,22 @@ ${AGE_SCRIPT}
 
 const crumbs = items => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([label, href]) => href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`).join('<span aria-hidden="true">›</span>')}</nav>`;
 const crest = (src, cls = "crest") => src ? `<img class="${cls}" src="${esc(src)}" alt="" width="20" height="20" loading="lazy" />` : "";
-const cta = `<a class="cta" href="/">How many pros are older than you? <span aria-hidden="true">→</span></a>`;
 const age = p => `<span data-birth="${p.birth}">${p.age}</span>`;
 // Pages are lang="en"; Turkish names and clubs get lang="tr" so uppercase headings read KAHVECİ, not KAHVECI.
 const pName = p => nameLang(p) === "tr" ? `<span lang="tr">${esc(p.name)}</span>` : esc(p.name);
 const cName = (club, league) => clubLang(league) === "tr" ? `<span lang="tr">${esc(club)}</span>` : esc(club);
+
+// Birth-date box that opens the result straight away: /?d=YYYY-MM-DD, plus &c=<club>
+// so the app shows that squad. A native date input submits YYYY-MM-DD, so no script.
+// `question` is HTML (names already escaped).
+const askForm = (question, clubSlug) => `<form class="ask" action="/" method="get">
+  <label class="ask-q" for="ask-date">${question}</label>
+  <div class="ask-row">
+    <input class="ask-date" id="ask-date" type="date" name="d" required min="1940-01-01" max="${TODAY_ISO}" autocomplete="bday" />
+    ${clubSlug ? `<input type="hidden" name="c" value="${esc(clubSlug)}" />` : ""}
+    <button class="cta" type="submit">Compare <span aria-hidden="true">→</span></button>
+  </div>
+</form>`;
 
 // ── Player pages ───────────────────────────────────────────────────────
 function playerPage(p) {
@@ -160,7 +171,7 @@ ${crumbs([["Home", "/"], [p.league, `/league/${p.leagueSlug}`], [p.club, `/club/
   <div class="score"><div class="score-side"><span class="score-num accent">${fmt(older)}</span><span class="score-label">Older than ${pName(p)}</span></div><span class="score-colon" aria-hidden="true">:</span><div class="score-side"><span class="score-num">${fmt(younger)}</span><span class="score-label">Younger</span></div></div>
   <p class="score-caption">Out of ${fmt(TOTAL)} active players in the 10 top leagues, ${SEASON} season.${same ? ` ${same} other player${same === 1 ? " shares" : "s share"} the exact birth date.` : ""}</p>
 </section>
-${cta}
+${askForm(`Are you older than ${pName(p)}?`, p.clubSlug)}
 <section class="panel">
   <h2>Born around the same time</h2>
   <ul class="rows">${near.map(n => `<li><a href="/player/${n.slug}">${esc(n.name)}</a><span>${crest(n.crest)}${esc(n.club)}</span><span class="muted">${shortDate(n.birth)}</span></li>`).join("")}</ul>
@@ -200,7 +211,7 @@ ${crumbs([["Home", "/"], [c.league, `/league/${c.leagueSlug}`], [c.name]])}
   <div><dt>Oldest</dt><dd><a href="/player/${oldest.slug}">${esc(oldest.name)}</a> (${age(oldest)})</dd></div>
   <div><dt>Youngest</dt><dd><a href="/player/${youngest.slug}">${esc(youngest.name)}</a> (${age(youngest)})</dd></div>
 </dl>
-${cta}
+${askForm(`How many ${cName(c.name, c.league)} players are older than you?`, c.slug)}
 <section class="panel">
   <h2>Every player, oldest first</h2>
   <div class="table" role="table" aria-label="${esc(c.name)} players by age">
@@ -229,7 +240,7 @@ ${crumbs([["Home", "/"], [l.name]])}
   <div><dt>Clubs</dt><dd>${clubRows.length}</dd></div>
   <div><dt>Average age</dt><dd>${mean}</dd></div>
 </dl>
-${cta}
+${askForm(`How many ${cName(l.name, l.name)} players are older than you?`)}
 <div class="grid-2">
   <section class="panel"><h2>Oldest players</h2>${list(ps.slice(0, 10))}</section>
   <section class="panel"><h2>Youngest players</h2>${list(ps.slice(-10).reverse())}</section>

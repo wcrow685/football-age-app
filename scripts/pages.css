@@ -64,6 +64,13 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2.6vw
 .cta { align-self: flex-start; min-height: 56px; display: inline-flex; align-items: center; gap: 10px; padding: 0 24px; border-radius: 4px; background: var(--accent); color: var(--ink); text-decoration: none; font-family: var(--display); font-size: 22px; letter-spacing: 0.03em; text-transform: uppercase; }
 .cta:hover { color: var(--ink); filter: brightness(1.06); }
 
+/* Birth-date box: submits to the app with the date (and club) filled in */
+.ask { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; border: 2px solid var(--accent); border-radius: 8px; background: var(--board); }
+.ask-q { font-family: var(--display); font-size: clamp(24px, 3vw, 32px); line-height: 1.1; text-transform: uppercase; color: var(--chalk); }
+.ask-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.ask-date { flex: 0 1 260px; min-height: 56px; padding: 0 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--pitch-2); color: var(--chalk); font-family: var(--body); font-size: 20px; font-weight: 600; color-scheme: dark; }
+.ask .cta { border: 0; cursor: pointer; }
+
 .panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--turf); }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; }
 
@@ -90,7 +97,8 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2.6vw
   .brand span { font-size: 19px; }
   .topbar .btn { display: none; }
   .answer { font-size: 19px; }
-  .panel, .scoreboard { padding: 16px; }
+  .panel, .scoreboard, .ask { padding: 16px; }
+  .ask-date, .ask .cta { flex: 1 1 100%; justify-content: center; }
   .tr { grid-template-columns: minmax(0, 1fr) 40px 90px; }
   .tr > :nth-child(2) { display: none; }
   .tr-club { grid-template-columns: minmax(0, 1fr) 60px 70px; }
