@@ -10,7 +10,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { slugify, assignSlugs, nameLang, clubLang } from "../src/players.js";
-import { BALL_PATCHES, BALL_SEAMS } from "../src/ball.js";
+import { logoMarkSvg } from "../src/logo.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -82,7 +82,7 @@ players.forEach(p => {
 });
 
 // ── Shared chrome ──────────────────────────────────────────────────────
-const BALL = `<svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><clipPath id="b"><circle cx="50" cy="50" r="46"/></clipPath><circle cx="50" cy="50" r="46" fill="#F2F5EE"/><g clip-path="url(#b)" stroke="#0B2219" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path fill="#0B2219" d="${BALL_PATCHES}"/><path fill="none" d="${BALL_SEAMS}"/></g></svg>`;
+const LOGO = logoMarkSvg();
 
 // Ages are baked in at build time; this refreshes any [data-birth] after a birthday.
 const AGE_SCRIPT = `<script>for(const e of document.querySelectorAll("[data-birth]")){const b=new Date(e.dataset.birth),t=new Date();let a=t.getFullYear()-b.getFullYear();if(t.getMonth()<b.getMonth()||(t.getMonth()===b.getMonth()&&t.getDate()<b.getDate()))a--;e.textContent=a}</script>`;
@@ -115,7 +115,7 @@ function page({ urlPath, title, description, body, jsonLd }) {
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
 <body>
-<header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="/">${BALL}<span>${BRAND}</span></a><a class="btn" href="/">Compare your age</a></div></header>
+<header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="/">${LOGO}<span>${BRAND}</span></a><a class="btn" href="/">Compare your age</a></div></header>
 <main class="wrap">
 ${body}
 </main>

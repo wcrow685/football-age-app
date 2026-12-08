@@ -1,6 +1,6 @@
-import { useState, useEffect, useEffectEvent, useId, lazy, Suspense } from "react";
+import { useState, useEffect, useEffectEvent, lazy, Suspense } from "react";
 import { translations } from "./i18n";
-import { BALL_PATCHES, BALL_SEAMS } from "./ball";
+import { logoMarkSvg } from "./logo";
 import { track } from "./analytics";
 import { normalize, slugify, daysInMonth, isValidBirth, FAMOUS_PLAYERS, findFamous, isSamePlayer, closestTwin, assignSlugs, clubsByLeague } from "./players";
 import "./App.css";
@@ -38,20 +38,9 @@ function formatBirth(birth, months) {
 
 const famousKey = (name, birth) => `${normalize(name)}|${birth}`;
 
-function BallIcon({ size = 34 }) {
-  const clipId = useId();
-  return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
-      <clipPath id={clipId}><circle cx="50" cy="50" r="46" /></clipPath>
-      <circle cx="50" cy="50" r="46" fill="var(--chalk)" />
-      <g clipPath={`url(#${clipId})`} stroke="var(--ink)" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
-        <path fill="var(--ink)" d={BALL_PATCHES} />
-        <path fill="none" d={BALL_SEAMS} />
-      </g>
-      <circle cx="50" cy="50" r="46" fill="none" stroke="var(--ink)" strokeWidth="4" />
-    </svg>
-  );
-}
+// Fixed markup from src/logo.js, shared with the static pages' header
+const LOGO_MARK = { __html: logoMarkSvg() };
+const LogoMark = () => <span className="brand-mark" dangerouslySetInnerHTML={LOGO_MARK} />;
 
 const YEAR_MS = 365.25 * 24 * 3600 * 1000;
 
@@ -321,7 +310,7 @@ export default function App() {
       <header className="topbar">
         <div className="wrap topbar-inner">
           <a href={basePath()} className="brand" onClick={e => { e.preventDefault(); handleReset(); }}>
-            <BallIcon />
+            <LogoMark />
             <span>{t.brand}</span>
           </a>
           <div className="lang-switch" role="group" aria-label={t.langLabel}>
