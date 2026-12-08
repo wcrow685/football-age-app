@@ -1,9 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <clipPath id="c"><circle cx="50" cy="50" r="46"/></clipPath>
-  <circle cx="50" cy="50" r="46" fill="#F2F5EE"/>
-  <g clip-path="url(#c)" stroke="#0B2219" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-    <path fill="#0B2219" d="M50 35L64.3 45.4L58.8 62.1L41.2 62.1L35.7 45.4Z M50 21L35.7 10.6L41.2 -6.1L58.8 -6.1L64.3 10.6Z M77.6 41L83 24.3L100.7 24.3L106.1 41L91.8 51.4Z M67 73.5L84.7 73.5L90.1 90.2L75.9 100.6L61.6 90.2Z M33 73.5L38.4 90.2L24.1 100.6L9.9 90.2L15.3 73.5Z M22.4 41L8.2 51.4L-6.1 41L-0.7 24.3L17 24.3Z"/>
-    <path fill="none" d="M50 35L50 21 M64.3 45.4L77.6 41 M58.8 62.1L67 73.5 M41.2 62.1L33 73.5 M35.7 45.4L22.4 41 M64.3 10.6L83 24.3 M91.8 51.4L84.7 73.5 M61.6 90.2L38.4 90.2 M15.3 73.5L8.2 51.4 M17 24.3L35.7 10.6"/>
+  <!-- Tab icon: the site mark (src/logo.js) simplified for 16px — solid ball half, bold stopwatch — on a pitch tile -->
+  <rect width="100" height="100" rx="22" fill="#0B2219"/>
+  <g transform="translate(4 2) scale(0.92)">
+    <clipPath id="ball"><path d="M48 13.05A40 40 0 0 0 48 92.95Z"/></clipPath>
+    <path d="M48 13.05A40 40 0 0 0 48 92.95Z" fill="#F2F5EE"/>
+    <g clip-path="url(#ball)">
+      <g stroke="#0B2219" stroke-width="4.5" stroke-linejoin="round" transform="translate(50 53) scale(0.87) translate(-50 -50)">
+        <path fill="#0B2219" d="M50 35L64.3 45.4L58.8 62.1L41.2 62.1L35.7 45.4Z M50 21L35.7 10.6L41.2 -6.1L58.8 -6.1L64.3 10.6Z M33 73.5L38.4 90.2L24.1 100.6L9.9 90.2L15.3 73.5Z M22.4 41L8.2 51.4L-6.1 41L-0.7 24.3L17 24.3Z"/>
+        <path fill="none" d="M50 35L50 21 M41.2 62.1L33 73.5 M35.7 45.4L22.4 41 M15.3 73.5L8.2 51.4 M17 24.3L35.7 10.6"/>
+      </g>
+    </g>
+    <path d="M48 14.55A38.5 38.5 0 0 0 48 91.45" fill="none" stroke="#F2F5EE" stroke-width="3"/>
+    <path d="M52 13.05A40 40 0 0 1 52 92.95Z" fill="#FFC83D"/>
+    <g transform="translate(50 53) rotate(45)" fill="#FFC83D">
+      <rect x="-3.5" y="-46" width="7" height="8"/>
+      <rect x="-8" y="-53" width="16" height="7.5" rx="1.5"/>
+    </g>
+    <g stroke="#0B2219" stroke-width="4" transform="translate(50 53)">
+      <line x1="0" y1="-30" x2="0" y2="-36" transform="rotate(45)"/>
+      <line x1="0" y1="-30" x2="0" y2="-36" transform="rotate(90)"/>
+      <line x1="0" y1="-30" x2="0" y2="-36" transform="rotate(135)"/>
+    </g>
+    <polyline points="59,42 70,53 59,64" fill="none" stroke="#0B2219" stroke-width="7.5" stroke-linejoin="miter"/>
   </g>
-  <circle cx="50" cy="50" r="46" fill="none" stroke="#0B2219" stroke-width="5"/>
 </svg>
